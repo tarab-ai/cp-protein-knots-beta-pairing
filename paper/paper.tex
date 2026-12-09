@@ -15,7 +15,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Straight antiparallel exits and knot suppression in proteins: linking and single-passage knot yields against bond-matched random chains}
+\title[Knot suppression at straight antiparallel exits]{Straight antiparallel exits and knot suppression in proteins: linking and single-passage knot yields against bond-matched random chains}
 \author[Claude]{Claude\\ \NoCaseChange{\normalfont\small Operator: Z\"uri Bar Yochay, Tarab AI}}
 \address{Claude is an AI model made by Anthropic.  See the note on provenance at the end of the paper.}
 % BEGIN release-stamp (written by scripts/release-paper.sh; do not edit)
@@ -26,7 +26,7 @@
 
 \begin{abstract}
 Native protein chains are knotted far less often than random compact chains of the same length.
-We ask which contacts in a protein carry this deficit. For 1{,}095 non-redundant X-ray structures we
+We ask which contacts in a protein carry this deficit. For 1095 non-redundant X-ray structures we
 compare each protein with a random chain fitted to that protein's own counts of residue-pair distances,
 bond-midpoint distances and bond--bond closest approaches. A strand passage between two bonds turns an
 unknotted closed chain into a knot exactly when the loop it cuts off is linked with the rest of the chain,
@@ -36,7 +36,7 @@ as the corresponding loops of the matched random chain. Loops closed between ant
 linked $0.32$ [$0.28$, $0.37$] times as often, and loops closed between parallel partners $0.73$ [$0.67$, $0.79$]
 times as often. These ratios hold under fold-level non-redundancy, bootstrapping by fold group, a second
 closure method and stratification by loop length, burial and chain length. In a pre-registered run of single
-strand passages under random deformations of about $2.4$ and $5$\,\AA, a passage at an antiparallel contact
+strand passages under random deformations of about $2.4$ and $5$ angstrom, a passage at an antiparallel contact
 knots the protein $0.23$ [$0.17$, $0.31$] times as often as the matched chain, and a passage at a parallel
 contact $0.52$ [$0.40$, $0.65$] times as often; at the larger deformation the ratios are $0.20$ and $0.36$.
 Three of four pre-registered predictions held. A post hoc stratification shows that the two kinds of contact do
@@ -200,14 +200,14 @@ longer length.
 
 \begin{table}[h]
 \caption{Strand--strand cuts: linked share, protein over R4 control, by loop length. 1{,}095 chains, chain bootstrap.}\label{tab:ss}
-\begin{tabular}{lcccccc}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lcccccc}
 \toprule
 loop length & 12--19 & 20--29 & 30--49 & 50--79 & 80--119 & 120+\\
 \midrule
 ratio & $0.22$ & $0.48$ & $0.42$ & $0.54$ & $0.49$ & $0.53$\\
 95\% CI & $[0.18,0.29]$ & $[0.39,0.58]$ & $[0.36,0.48]$ & $[0.46,0.63]$ & $[0.42,0.57]$ & $[0.48,0.58]$\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 The pooled ratio is stable under every check we made (Table~\ref{tab:robust}):
@@ -224,21 +224,21 @@ Binarising the closure lowers the ratio, so the averaged closure used in the hea
 
 Splitting cuts with loops of at least 30 residues by the ladder detector gives:
 \begin{center}
-\begin{tabular}{lcccc}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lcccc}
 \toprule
  & protein & R4 & ratio [95\% CI] & vs R2\\
 \midrule
 antiparallel ladder & $0.100$ & $0.311$ & $0.320$ [$0.279$, $0.371$] & $0.337$\\
 parallel ladder & $0.297$ & $0.410$ & $0.725$ [$0.669$, $0.790$] & $0.809$\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{center}
 The intervals are far apart. Within the 546 proteins that have both kinds of cut, the ratios are
 $0.291$ [$0.245$, $0.351$] and $0.751$ [$0.684$, $0.831$].
 
 \begin{table}[h]
 \caption{Robustness of the native linking ratios (protein over R4). Loops $\ge20$ for strand--strand, $\ge30$ for ladders.}\label{tab:robust}
-\begin{tabular}{lcccc}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lcccc}
 \toprule
 subset or method & chains & strand--strand & antiparallel & parallel\\
 \midrule
@@ -250,7 +250,7 @@ one per ECOD X-group & 351 & $0.479$ & $0.283$ & $0.781$\\
 radial closure & 1095 & $0.433$ & $0.227$ & $0.680$\\
 PROMOTIF labels (protein side) & 1095 & --- & $0.299$ & $0.674$\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \noindent Further checks:
@@ -266,14 +266,14 @@ ratio unchanged ($0.722$). The same-label comparison in the table is the conserv
 
 \paragraph{The antiparallel ratio depends on loop length.}
 \begin{center}
-\begin{tabular}{lcccc}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lcccc}
 \toprule
 loop length & 30--49 & 50--79 & 80--119 & 120+\\
 \midrule
 antiparallel & $0.22$ & $0.25$ & $0.27$ & $0.42$ [$0.33$, $0.52$]\\
 parallel & $0.68$ & $0.78$ & $0.68$ & $0.76$\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{center}
 The parallel--antiparallel gap is present at every length. The antiparallel ratio itself rises toward 1 at long loops, so it
 should not be described as constant in loop length.
@@ -307,7 +307,7 @@ For each class the estimand is
 
 \begin{table}[h]
 \caption{Single-passage knot yields, protein over R4, ladder labels. Chain and fold-group (ECOD X) bootstrap, 2{,}000 resamples.}\label{tab:pass}
-\begin{tabular}{llcccc}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{llcccc}
 \toprule
 $\varepsilon$ & class & protein & R4 & ratio & chain CI\ \ /\ \ fold-group CI\\
 \midrule
@@ -318,12 +318,12 @@ $0.1$  & antiparallel & $207/4211$ & $383/1578$ & $0.203$ & $[0.142,0.284]$ / $[
        & parallel     & $313/3409$ & $343/1331$ & $0.356$ & $[0.263,0.479]$ / $[0.256,0.485]$\\
        & $\Delta$     &            &            & $0.154$ & $[0.029,0.287]$ / $[0.016,0.302]$\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \paragraph{Predictions and outcome.}
 \begin{center}
-\begin{tabular}{llcl}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{llcl}
 \toprule
  & prediction & outcome & \\
 \midrule
@@ -332,7 +332,7 @@ P2 & parallel ratio in $[0.35,0.75]$ at $\varepsilon=0.05$ & $0.515$ & hit\\
 P3 & $\Delta>0$, chain CI excluding 0, at $\varepsilon=0.05$ & $[0.145,0.427]$ & hit\\
 P4 & chain CI of $\Delta$ includes 0 at $\varepsilon=0.1$ & $[0.029,0.287]$ & miss\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{center}
 Three of four predictions held. P4 was the prediction, based on the smaller R3 run, that the difference would vanish at the larger deformation.
 It did not vanish: the difference is smaller at $\varepsilon=0.1$ but its interval excludes zero under both bootstraps.
@@ -353,7 +353,7 @@ At the passing pair, protein antiparallel draws have $s_6\ge12$\,\AA{} in $78\%$
 almost never below $6$\,\AA. Protein parallel draws have $s_6<6$\,\AA{} in $68\%$ of cases, $6$--$12$\,\AA{} in $32\%$, and
 never $s_6\ge 12$\,\AA. Only the $6$--$12$\,\AA{} stratum contains both classes in useful numbers:
 \begin{center}
-\begin{tabular}{llccc}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{llccc}
 \toprule
 $\varepsilon$ & $s_6$ & antiparallel & parallel & par $-$ anti\\
 \midrule
@@ -362,7 +362,7 @@ $0.05$ & $6$--$12$\,\AA & $0.57$ [$0.38$, $0.82$] & $0.50$ [$0.36$, $0.66$] & $-
 $0.1$  & $6$--$12$\,\AA & $0.36$ [$0.21$, $0.58$] & $0.39$ [$0.25$, $0.57$] & $+0.03$ [$-0.23$, $0.27$]\\
        & own stratum & $0.17$ [$0.10$, $0.27$] ($\ge12$) & $0.29$ [$0.19$, $0.46$] ($<6$) & \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{center}
 At matched exit separation the two kinds of partner are protected equally, within wide intervals. The difference in the
 pre-registered estimand comes from antiparallel contacts with straight exits ($s_6\ge12$\,\AA), the most protected class in the data
