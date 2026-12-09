@@ -1,6 +1,6 @@
 # Straight antiparallel exits and knot suppression in proteins: linking and single-passage knot yields against bond-matched random chains
 
-One-paragraph statement of the problem and the main results.
+Which contacts carry the knot deficit of native proteins? Against random chains fitted to each protein's own pair-distance and bond-pair geometry, loops closed between two strand bonds are linked with the rest of the chain about half as often (.49), antiparallel sheet partners about a third (.32) and parallel partners three quarters (.73). In a pre-registered run of single strand passages, a passage at an antiparallel contact knots a protein .23 times as often as the control and at a parallel contact .52 times (ε = .05). A post hoc stratification places the difference in straight antiparallel exits, not in pairing orientation. Draft.
 
 - `paper/`: the paper (`paper.tex`, `paper.pdf`) and its `README.md` (sources, additions, checks, prior-work search).
 - `code/`: programs and their outputs. Compile C into `code/bin/` (ignored by git).

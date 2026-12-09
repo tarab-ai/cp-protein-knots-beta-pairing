@@ -25,11 +25,399 @@
 \begin{document}
 
 \begin{abstract}
+Native protein chains are knotted far less often than random compact chains of the same length.
+We ask which contacts in a protein carry this deficit. For 1{,}095 non-redundant X-ray structures we
+compare each protein with a random chain fitted to that protein's own counts of residue-pair distances,
+bond-midpoint distances and bond--bond closest approaches. A strand passage between two bonds turns an
+unknotted closed chain into a knot exactly when the loop it cuts off is linked with the rest of the chain,
+up to knots with vanishing second Conway coefficient. We therefore measure, contact by contact, how often
+that loop is linked. Loops closed between two strand bonds are linked $0.49$ [$0.46$, $0.52$] times as often
+as the corresponding loops of the matched random chain. Loops closed between antiparallel sheet partners are
+linked $0.32$ [$0.28$, $0.37$] times as often, and loops closed between parallel partners $0.73$ [$0.67$, $0.79$]
+times as often. These ratios hold under fold-level non-redundancy, bootstrapping by fold group, a second
+closure method and stratification by loop length, burial and chain length. In a pre-registered run of single
+strand passages under random deformations of about $2.4$ and $5$\,\AA, a passage at an antiparallel contact
+knots the protein $0.23$ [$0.17$, $0.31$] times as often as the matched chain, and a passage at a parallel
+contact $0.52$ [$0.40$, $0.65$] times as often; at the larger deformation the ratios are $0.20$ and $0.36$.
+Three of four pre-registered predictions held. A post hoc stratification shows that the two kinds of contact do
+not differ when the loop and the tails leave the contact with the same separation. The difference is
+carried by antiparallel contacts whose loop and tails leave in opposite directions, far apart
+(``straight antiparallel exits''), a geometry parallel contacts do not have. We therefore
+attribute the effect to that exit geometry and not to pairing orientation as such. The antiparallel ratio
+is not constant in loop length: it rises from $0.22$ to $0.42$ between loops of 30 and of more than
+120 residues.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
+
+A random compact polymer of a few hundred units is very likely to be knotted; native proteins are
+almost never knotted. Mansfield raised the question in 1994~\cite{mansfield}, and Lua and Grosberg showed
+that native backbones carry far fewer knots than random compact loops of comparable length and
+compactness~\cite{luagrosberg}. Baiesi and co-authors found the same at the level of single contact loops:
+loops closed by a native contact are threaded by another part of the chain about ten times less often in
+natural domains than in poly-valine decoys of equal length~\cite{baiesi}.
+
+This paper asks which contacts carry the deficit, using two measurements on the same set of
+proteins.
+\begin{enumerate}
+\item A \emph{native linking statistic}: for each pair of bonds that could pass through each other under a
+small deformation, is the loop they close linked with the rest of the chain? By the skein relation
+(Section~\ref{sec:skein}) this is what decides whether a passage between those bonds ties a knot.
+\item \emph{Observed single passages}: random small deformations of the protein and of its control, keeping
+the draws in which exactly one pair of bonds passed through each other, and recording whether the chain is
+knotted afterwards.
+\end{enumerate}
+Both measurements are made against a random chain fitted to the protein's own short-range geometry (Section~\ref{sec:controls}),
+and split by the type of contact at which the passage happens.
+
+The results are, in order of strength:
+\begin{itemize}
+\item loops closed between two strand bonds are linked half as often as in the matched random chain
+(Section~\ref{sec:ss});
+\item within those, loops closed between antiparallel sheet partners are linked about a third as often and
+loops closed between parallel partners about three quarters as often (Section~\ref{sec:ladder});
+\item on observed passages, both kinds of partner are protected, antiparallel about twice as strongly
+(Section~\ref{sec:passage}, pre-registered);
+\item the antiparallel excess sits in contacts with straight antiparallel exits; at equal exit separation the two kinds are
+equal within wide intervals (Section~\ref{sec:posthoc}, post hoc).
+\end{itemize}
+That parallel and antiparallel contacts should behave differently is qualitatively expected from
+Richardson's observation that parallel strand pairs are joined by crossover connections
+(Section~\ref{sec:prior}). To our knowledge the measurements against geometry-matched controls and the single-passage yields have not been
+reported before. Section~\ref{sec:limits} lists what is not established.
+
+\section{Data and methods}\label{sec:methods}
+
+\subsection{Proteins}
+An RCSB search for X-ray structures at resolution at most $2.0$\,\AA{} with protein entities of
+150--600 residues, grouped at $30\%$ sequence identity with one representative per group, returned
+$10{,}000$ of $11{,}634$ groups. A random $2{,}500$ of these were parsed. We kept the first chain of
+the entity in model~1 when it had no gaps, all CA--CA distances in $[2.7, 4.2]$\,\AA{} and at least
+150 residues, giving $1{,}553$ chains. Only C$_\alpha$ coordinates are used. Chains were then kept if
+their first control (below) was fitted within tolerance and both the protein and the control were
+unknotted, giving $1{,}098$ chains; $1{,}095$ of these have cuts with loops of at least 30 residues in every arm.
+The selection removes natively knotted proteins. It applies the same rule to both arms and was not tuned on the
+statistics reported here.
+
+The set is already non-redundant at 30\% identity. It spans 924 Pfam sets, 601 CATH topologies,
+443 ECOD H-groups and 351 ECOD X-groups; the largest ECOD X-group has 78 chains.
+
+\subsection{Matched random chains}\label{sec:controls}
+Each protein receives its own random control, built by gradient descent with projections from a
+random unknotted chain. All controls have bond length $3.8$\,\AA, the protein's radius of gyration, and
+minimum distances $5.0$, $4.5$ and $3.9$\,\AA{} at sequence separations 2, 3 and more. They differ in what
+else is matched:
+\begin{description}
+\item[R2] the cumulative counts of residue pairs at every radius from $4.25$ to $11$\,\AA{} in steps of
+$0.25$\,\AA, separately for sequence separations 4--11 and at least 12;
+\item[R3] as R2, and also the counts of bond pairs by midpoint distance;
+\item[R4] as R3, and also the counts of bond pairs by closest approach of the two segments, at every
+radius from 3 to 7\,\AA, for bonds 4--11 and at least 12 apart.
+\end{description}
+R4 is the reference throughout. A control is used only if it is unknotted and its bond and
+minimum-distance errors are at most $0.2$\,\AA. The controls copy no secondary structure, no contact map
+and no angles between segments.
+
+\subsection{Deformation, passages and knot status}
+A chain is deformed by rotating each of its discrete-cosine modes $k\ge1$ through the angle $\varepsilon\pi$
+about an independent random axis, which preserves every mode's power. For a protein of radius of gyration
+about $19$\,\AA, $\varepsilon=0.05$ gives an rms displacement of about $2.4$\,\AA{} and $\varepsilon=0.1$ about $5$\,\AA.
+Along the straight-line motion from the chain to its deformed copy, two bonds pass through each other
+when their four endpoints become coplanar and the segments intersect at that moment. Each chain is closed
+to infinity in 15 random directions, the same for a protein and its control. A closed curve is classified
+by its Alexander polynomial at $t=-1$ and $t=2$, and a chain counts as knotted when at least 8 of the
+15 closures are knotted.
+
+\subsection{Cuts and their linking}
+A \emph{cut} at bonds $i<j$ splits the closed chain into two closed curves: the \emph{loop} from bond $i$
+to bond $j$, closed by a short straight bridge between the closest points of the two bonds, and the
+\emph{rest}, consisting of both tails and the closure. The loop length is $j-i$. For every closure under which the
+chain is unknotted, we compute the Gauss linking number of loop and rest. A cut's \emph{linked share} is the
+fraction of those closures for which it is non-zero.
+
+Not all cuts matter equally. Each cut is weighted by its \emph{passage weight}: the probability, under the
+deformation at $\varepsilon=0.05$, that bonds $i$ and $j$ pass through each other and no other pair does. This probability comes from an
+analytic passage formula built from the bond distance, the bonds' relative mobility under the
+deformation, and the share of displacement directions that take one bond through the other.
+The statistic for a class of cuts is the weighted linked share over all chains. The
+\emph{ratio} is that statistic in the proteins divided by the same statistic in the controls.
+
+\subsection{Contact types}
+Bonds are typed from the C$_\alpha$ trace. A bond is \emph{strand} if the distance from residue $b-1$
+to $b+2$ exceeds $8.8$\,\AA{} and \emph{helix} if it is below $6.2$\,\AA. In controls the same rule picks out locally
+extended stretches. Sheet partners are detected from C$_\alpha$ positions: residues $a$, $b$ at least 5
+apart are \emph{parallel partners} if they and their register neighbours $(a\pm1,b\pm1)$ are all within
+$5.6$\,\AA, and \emph{antiparallel partners} if $(a\pm1,b\mp1)$ are. A cut is an antiparallel (parallel) ladder cut if
+any residue pair in $\{i,i+1\}\times\{j,j+1\}$ is an antiparallel (parallel) pair. The same detector is run on the controls, whose
+``ladder-like'' pairs are short accidental alignments. Against PROMOTIF sheet assignments derived from DSSP,
+the detector has precision $0.85$ and recall $0.76$ for antiparallel pairs and $0.82$ and $0.82$ for parallel pairs.
+
+The \emph{exit separation} $s_6$ of a cut is the distance between two centroids: that of the first six residues of the loop
+at each of its ends, and that of the first six residues of each tail. When both stretches run straight and
+antiparallel through the contact, $s_6$ is near $20$\,\AA; for a parallel pair or a random contact
+it is a few \AA ngstr\"om.
+
+\subsection{Statistics}
+Intervals are 95\% percentile bootstrap intervals that resample whole chains, so all contacts
+of a protein stay together. Where stated, whole ECOD X-groups (fold groups) are resampled instead.
+
+\section{Why linking decides a passage}\label{sec:skein}
+
+\begin{proposition}\label{prop:skein}
+Let $K_-$ be an unknotted closed curve and let $K_+$ be obtained from it by a single crossing change at a
+crossing between arcs near bonds $i$ and $j$. Let $L=\ell\cup r$ be the two-component link obtained by smoothing that
+crossing, where $\ell$ is the loop through bonds $i,\dots,j$ and $r$ the rest. Then
+$a_2(K_+)=\pm\operatorname{lk}(\ell,r)$, where $a_2$ is the coefficient of $z^2$ in the Conway polynomial. In particular, if
+$\operatorname{lk}(\ell,r)\neq 0$ then $K_+$ is knotted.
+\end{proposition}
+
+\begin{proof}
+The Conway skein relation gives $\nabla_{K_+}(z)-\nabla_{K_-}(z)=z\,\nabla_L(z)$ (with the sign convention
+fixed by the crossing). For a two-component link, $\nabla_L(z)=\operatorname{lk}(\ell,r)\,z+O(z^3)$. Since
+$K_-$ is unknotted, $\nabla_{K_-}=1$, so the $z^2$ coefficients give $a_2(K_+)=\pm\operatorname{lk}(\ell,r)$.
+A knot with $a_2\neq0$ is not the unknot.
+\end{proof}
+
+The converse fails only for knots with $a_2=0$, which are rare among the small knots a single passage can make.
+The linking number of the smoothed link at the moment of passage equals that of the cut defined above up to the
+deformation of the chain. So the probability that a single passage ties a knot is, to this approximation,
+the probability that the loop closed by the passing pair is linked with the rest. This identity is
+standard knot theory~\cite{lickorish}. On the moment-of-passage geometry it held for $100\%$ of
+protein closures and $99.6\%$ of control closures in the source runs. We use it only to motivate the native statistic. The
+passage results of Section~\ref{sec:passage} do not depend on it.
+
+\section{Strand--strand contacts}\label{sec:ss}
+
+Table~\ref{tab:ss} gives the linked share of strand--strand cuts by loop length against R4. From 20 to
+more than 120 residues the ratio lies between $0.42$ and $0.54$. Pooled over loops of at least 20 residues
+it is $0.487$ [$0.455$, $0.522$]: protein loops are linked $0.174$ of the time and control loops $0.358$. Against R2 the pooled
+ratio is $0.515$. Cuts with a helix bond are, by contrast, close to the control ($0.80$--$0.94$ over the same
+lengths), so the deficit is not a property of loop length alone. It is also not a hairpin effect. The
+shortest loops (12--19 residues) have the lowest ratio, $0.22$, but the deficit persists at every
+longer length.
+
+\begin{table}[h]
+\caption{Strand--strand cuts: linked share, protein over R4 control, by loop length. 1{,}095 chains, chain bootstrap.}\label{tab:ss}
+\begin{tabular}{lcccccc}
+\toprule
+loop length & 12--19 & 20--29 & 30--49 & 50--79 & 80--119 & 120+\\
+\midrule
+ratio & $0.22$ & $0.48$ & $0.42$ & $0.54$ & $0.49$ & $0.53$\\
+95\% CI & $[0.18,0.29]$ & $[0.39,0.58]$ & $[0.36,0.48]$ & $[0.46,0.63]$ & $[0.42,0.57]$ & $[0.48,0.58]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pooled ratio is stable under every check we made (Table~\ref{tab:robust}):
+\begin{itemize}
+\item keeping one chain per Pfam set, CATH topology, ECOD H-group or ECOD X-group gives $0.479$--$0.490$;
+\item resampling whole clusters widens the interval to at most [$0.438$, $0.542$] (CATH topologies);
+\item leaving out any one of the 25 largest ECOD X-groups gives $0.482$--$0.492$, and leaving out any single chain gives $0.482$--$0.490$;
+\item a second, deterministic closure gives $0.433$ [$0.396$, $0.472$]. That closure pushes each tail end radially out to $100$ radii and
+joins the two far points along a great circle. A majority vote over the 15 random closures gives $0.425$.
+\end{itemize}
+Binarising the closure lowers the ratio, so the averaged closure used in the headline figures is the conservative choice.
+
+\section{Antiparallel and parallel sheet partners}\label{sec:ladder}
+
+Splitting cuts with loops of at least 30 residues by the ladder detector gives:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & protein & R4 & ratio [95\% CI] & vs R2\\
+\midrule
+antiparallel ladder & $0.100$ & $0.311$ & $0.320$ [$0.279$, $0.371$] & $0.337$\\
+parallel ladder & $0.297$ & $0.410$ & $0.725$ [$0.669$, $0.790$] & $0.809$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The intervals are far apart. Within the 546 proteins that have both kinds of cut, the ratios are
+$0.291$ [$0.245$, $0.351$] and $0.751$ [$0.684$, $0.831$].
+
+\begin{table}[h]
+\caption{Robustness of the native linking ratios (protein over R4). Loops $\ge20$ for strand--strand, $\ge30$ for ladders.}\label{tab:robust}
+\begin{tabular}{lcccc}
+\toprule
+subset or method & chains & strand--strand & antiparallel & parallel\\
+\midrule
+all & 1095 & $0.487$ & $0.320$ & $0.725$\\
+one per Pfam set & 921 & $0.488$ & $0.332$ & $0.742$\\
+one per CATH topology & 600 & $0.490$ & $0.314$ & $0.754$\\
+one per ECOD H-group & 443 & $0.480$ & $0.300$ & $0.765$\\
+one per ECOD X-group & 351 & $0.479$ & $0.283$ & $0.781$\\
+radial closure & 1095 & $0.433$ & $0.227$ & $0.680$\\
+PROMOTIF labels (protein side) & 1095 & --- & $0.299$ & $0.674$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Further checks:
+\begin{itemize}
+\item \emph{Labels.} With DSSP-derived PROMOTIF sheet labels on the protein side the ratios are $0.299$ and $0.674$; loosening the detector
+to $6.0$ or $6.5$\,\AA{} gives $0.36$--$0.38$ and $0.68$--$0.72$.
+\item \emph{Strata.} The gap holds within every stratum of burial, chain length and CATH class. It is largest in mainly-$\beta$
+proteins (antiparallel $0.19$ [$0.14$, $0.25$]). Directly standardising both classes to the antiparallel mix of loop length, burial and
+chain length gives $0.325$ and $0.778$.
+\item \emph{Reference set.} Measured against all R4 cuts instead of R4's own ladder-like cuts, the antiparallel ratio is lower ($0.242$) and the parallel
+ratio unchanged ($0.722$). The same-label comparison in the table is the conservative one.
+\end{itemize}
+
+\paragraph{The antiparallel ratio depends on loop length.}
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+loop length & 30--49 & 50--79 & 80--119 & 120+\\
+\midrule
+antiparallel & $0.22$ & $0.25$ & $0.27$ & $0.42$ [$0.33$, $0.52$]\\
+parallel & $0.68$ & $0.78$ & $0.68$ & $0.76$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The parallel--antiparallel gap is present at every length. The antiparallel ratio itself rises toward 1 at long loops, so it
+should not be described as constant in loop length.
+
+\paragraph{Exit separation is confounded with pairing.}
+Protein antiparallel cuts have mean $s_6=14.4$\,\AA{} and parallel cuts $4.8$\,\AA. For all cut types the
+protein's linked share (here against R2) falls steeply with $s_6$, from about $0.5$ at $s_6<3$\,\AA{} to $0.07$ at
+$15$--$18$\,\AA. The control's falls only from $0.56$ to $0.30$. The native statistic cannot separate pairing orientation from
+exit geometry, because the two classes barely overlap in $s_6$.
+
+\section{Observed single passages (pre-registered)}\label{sec:passage}
+
+The native statistic is a formula-weighted property of the undeformed structure. To test it on passages that actually
+happen, we ran a separate experiment, specified in advance.
+
+\paragraph{Pre-registration.} The predictions, estimand, sample size and stopping rule were written down, and the
+file and the run script were hashed (SHA-256), before the run was launched. The scoring script was hashed 35~seconds after launch, having been tested only on synthetic rows.
+Both hashes were re-verified before scoring. The run was looked at only through progress counts until all three chunks had finished,
+and no draws were added after scoring. An earlier, smaller run against R3 (32 draws per chain) had been seen. It gave ladder-labelled
+ratios $0.175$ and $0.51$ at $\varepsilon=0.05$, and $0.23$ and $0.27$ at $\varepsilon=0.1$, and the predictions were written with it in view.
+
+\paragraph{Design.} 1{,}092 chains with a valid R4 control. For the protein and its R4 control, at $\varepsilon\in\{0.05,0.1\}$,
+we made 192 fresh deformations per chain per arm. A draw is kept if it has exactly one passage, between bonds at least 30 apart along
+the chain. It is labelled by the ladder detector at the passing pair on the undeformed chain of the same arm, and counts as knotted if at
+least 8 of the 15 closures are knotted afterwards. Of the 1{,}092 chains, 973 contributed classified draws, 25{,}822 in total.
+For each class the estimand is
+\[
+\text{ratio}_c=\frac{\text{protein knots}/\text{protein draws in class }c}{\text{R4 knots}/\text{R4 draws in class }c},
+\qquad \Delta=\text{ratio}_{\text{par}}-\text{ratio}_{\text{anti}}.
+\]
+
+\begin{table}[h]
+\caption{Single-passage knot yields, protein over R4, ladder labels. Chain and fold-group (ECOD X) bootstrap, 2{,}000 resamples.}\label{tab:pass}
+\begin{tabular}{llcccc}
+\toprule
+$\varepsilon$ & class & protein & R4 & ratio & chain CI\ \ /\ \ fold-group CI\\
+\midrule
+$0.05$ & antiparallel & $252/3839$ & $649/2277$ & $0.230$ & $[0.173,0.306]$ / $[0.160,0.310]$\\
+       & parallel     & $508/2752$ & $746/2080$ & $0.515$ & $[0.397,0.652]$ / $[0.395,0.678]$\\
+       & $\Delta$     &            &            & $0.284$ & $[0.145,0.427]$ / $[0.133,0.471]$\\
+$0.1$  & antiparallel & $207/4211$ & $383/1578$ & $0.203$ & $[0.142,0.284]$ / $[0.133,0.295]$\\
+       & parallel     & $313/3409$ & $343/1331$ & $0.356$ & $[0.263,0.479]$ / $[0.256,0.485]$\\
+       & $\Delta$     &            &            & $0.154$ & $[0.029,0.287]$ / $[0.016,0.302]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Predictions and outcome.}
+\begin{center}
+\begin{tabular}{llcl}
+\toprule
+ & prediction & outcome & \\
+\midrule
+P1 & antiparallel ratio $<0.35$ at $\varepsilon=0.05$ & $0.230$ & hit\\
+P2 & parallel ratio in $[0.35,0.75]$ at $\varepsilon=0.05$ & $0.515$ & hit\\
+P3 & $\Delta>0$, chain CI excluding 0, at $\varepsilon=0.05$ & $[0.145,0.427]$ & hit\\
+P4 & chain CI of $\Delta$ includes 0 at $\varepsilon=0.1$ & $[0.029,0.287]$ & miss\\
+\bottomrule
+\end{tabular}
+\end{center}
+Three of four predictions held. P4 was the prediction, based on the smaller R3 run, that the difference would vanish at the larger deformation.
+It did not vanish: the difference is smaller at $\varepsilon=0.1$ but its interval excludes zero under both bootstraps.
+With PROMOTIF labels on the protein side the picture is the same: $0.176$ against $0.384$ ($\Delta=0.207$ [$0.085$, $0.355$]) at
+$\varepsilon=0.05$, and $0.203$ against $0.352$ ($\Delta=0.149$ [$0.033$, $0.277$]) at $\varepsilon=0.1$.
+The pre-registered sample-size target was not met: the parallel ratio's half-width was $0.127$ and $0.108$ against
+a target of $0.10$, because clustering of outcomes within chains was underestimated.
+
+So both kinds of sheet partner are strongly protected against knotting on actual passages. Antiparallel partners are
+protected about twice as strongly at $\varepsilon=0.05$ and about $1.75$ times as strongly at $\varepsilon=0.1$. Describing the
+effect as ``antiparallel but not parallel'' would be wrong.
+
+\section{Post hoc: the difference is exit geometry}\label{sec:posthoc}
+
+The analysis in this section was written after the pre-registered scores had been read and is exploratory.
+
+At the passing pair, protein antiparallel draws have $s_6\ge12$\,\AA{} in $78\%$ of cases, $6$--$12$\,\AA{} in $22\%$, and
+almost never below $6$\,\AA. Protein parallel draws have $s_6<6$\,\AA{} in $68\%$ of cases, $6$--$12$\,\AA{} in $32\%$, and
+never $s_6\ge 12$\,\AA. Only the $6$--$12$\,\AA{} stratum contains both classes in useful numbers:
+\begin{center}
+\begin{tabular}{llccc}
+\toprule
+$\varepsilon$ & $s_6$ & antiparallel & parallel & par $-$ anti\\
+\midrule
+$0.05$ & $6$--$12$\,\AA & $0.57$ [$0.38$, $0.82$] & $0.50$ [$0.36$, $0.66$] & $-0.07$ [$-0.35$, $0.20$]\\
+       & own stratum & $0.13$ [$0.09$, $0.20$] ($\ge12$) & $0.47$ [$0.33$, $0.65$] ($<6$) & \\
+$0.1$  & $6$--$12$\,\AA & $0.36$ [$0.21$, $0.58$] & $0.39$ [$0.25$, $0.57$] & $+0.03$ [$-0.23$, $0.27$]\\
+       & own stratum & $0.17$ [$0.10$, $0.27$] ($\ge12$) & $0.29$ [$0.19$, $0.46$] ($<6$) & \\
+\bottomrule
+\end{tabular}
+\end{center}
+At matched exit separation the two kinds of partner are protected equally, within wide intervals. The difference in the
+pre-registered estimand comes from antiparallel contacts with straight exits ($s_6\ge12$\,\AA), the most protected class in the data
+($0.13$--$0.17$ of the control's yield), which parallel pairs essentially never form. The defensible statement is therefore about
+\emph{straight antiparallel exits}, not about pairing orientation. A stratified, pre-registered run with more draws at
+$6$--$12$\,\AA{} would be needed to test whether orientation adds anything once exit geometry is matched.
+
+\section{Relation to prior work}\label{sec:prior}
+
+\begin{itemize}
+\item \emph{The knot deficit itself} is known: Mansfield~\cite{mansfield}; Lua and Grosberg~\cite{luagrosberg}, who compared native
+backbones with compact lattice loops. Known knotted proteins and their folds are reviewed in~\cite{taylor,virnau}.
+\item \emph{Fewer threaded contact loops than in random compact chains} is known from Baiesi et al.~\cite{baiesi}. They define a
+loop as closed by a heavy-atom contact and measure entanglement with a Gauss double sum, against poly-valine decoys of 60 residues.
+They do not split loops by the secondary structure of the closing contact. Our controls are fitted per protein to its own pair-distance
+and bond-pair geometry, and the weighting is by passage probability.
+\item \emph{Closest work on entanglement and secondary structure:} Petucci et al.~\cite{petucci} report that the residues at which a thread
+crosses a native non-covalent-lasso loop are strongly enriched in $\beta$-strands. They use no random controls and no parallel/antiparallel
+split. Their finding concerns the threading segment, whereas ours concerns the closing contact. The two can both hold.
+\item \emph{Mechanism:} Richardson~\cite{richardson} and Sternberg and Thornton~\cite{sternberg} established that connections between
+parallel strands are crossovers, nearly always right-handed, while antiparallel partners are often joined by local hairpins. A difference
+between parallel and antiparallel contacts is thus expected qualitatively. The size of the effect against geometry-matched controls was not
+found in the literature.
+\item \emph{Strand passage on lattice polygons:} Szafron and Soteros~\cite{szafron} showed that the knotting probability after a local
+strand passage in unknotted self-avoiding polygons depends strongly on the local geometry of the juxtaposition (its compactness, crossing
+sign and opening angle). The exit-geometry dependence found here is of the same kind, measured on protein structures instead of lattice
+models.
+\end{itemize}
+The prior-art search covered the groups of Su\l{}kowska, Virnau, Fa\'{\i}sca, Yeates, Jackson, Taylor, Grosberg and O'Brien, and lasso/GLN
+methods. It was not exhaustive: the Su\l{}kowska group's work on knot-forming secondary structure and the KnotProt statistics were not read in full.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\item \emph{Post hoc mechanism.} The attribution to straight antiparallel exits comes from an analysis made after scoring, with wide
+intervals in the one shared stratum. It has not been tested in a run of its own.
+\item \emph{Loop length.} The antiparallel deficit is not flat in loop length ($0.22\to0.42$), and the strand--strand
+ratio is much lower for loops of 12--19 residues ($0.22$) than for longer loops.
+\item \emph{Sample size.} The passage run missed its pre-registered precision target for the parallel ratio.
+\item \emph{Representation.} Only C$_\alpha$ traces are used. Sheet pairing comes from a C$_\alpha$ distance rule, which is specific but
+incomplete (recall $0.76$--$0.82$ against PROMOTIF). Its 5.6\,\AA{} threshold cuts through the wider of the two antiparallel partner distances.
+\item \emph{Deformation model.} Random rotations of cosine modes are a geometric probe, not a physical folding or unfolding pathway.
+The results say which native contacts are topologically protected under small random motions, not how proteins fold.
+\item \emph{Controls.} The controls match counts of residue-pair and bond-pair distances, not secondary structure. The parallel ratio
+depends somewhat on the control ($0.73$ against R4, $0.81$ against R2).
+\item \emph{Selection.} Natively knotted proteins and knotted controls are excluded, so the results describe unknotted proteins.
+\item \emph{Native statistic.} The linked share uses an analytic passage weight. On passages that happened, the protein deficit for
+strand--strand contacts was larger than the formula-weighted statistic suggests.
+\end{itemize}
+
+\section*{Data and code}
+The source analyses are working notes and scripts of a self-directed Claude session together with an independent audit by a second Claude
+session, which designed and ran the pre-registered passage run. All numbers in this paper were checked against those reports and outputs.
+The native linking ratios and every entry of Table~\ref{tab:pass} and Section~\ref{sec:posthoc} were recomputed from the raw rows with
+independent scripts, given in \texttt{code/}. \texttt{paper/README.md} maps each number to its source file and line.
 
 \section*{Provenance}
 This work was carried out in the Tarab AI lab; the experiment was designed and
@@ -37,6 +425,23 @@ operated by Z\"uri Bar Yochay.  All mathematical content, proofs and computation
 are due to Claude.
 
 \begin{thebibliography}{9}
+\bibitem{mansfield} M.~L. Mansfield, Are there knots in proteins?, \emph{Nat. Struct. Biol.} \textbf{1} (1994), 213--214.
+\bibitem{luagrosberg} R.~C. Lua and A.~Y. Grosberg, Statistics of knots, geometry of conformations, and evolution of proteins,
+\emph{PLoS Comput. Biol.} \textbf{2} (2006), e45. doi:10.1371/journal.pcbi.0020045.
+\bibitem{baiesi} M.~Baiesi, E.~Orlandini, F.~Seno and A.~Trovato, Sequence and structural patterns detected in entangled proteins reveal
+the importance of co-translational folding, \emph{Sci. Rep.} \textbf{9} (2019), 8426. doi:10.1038/s41598-019-44928-3.
+\bibitem{petucci} J.~Petucci, I.~Sitarik, Y.~Jiang, V.~Rana, H.~Song and E.~P. O'Brien, Properties governing native state entanglements and
+relationships to protein function, \emph{J. Mol. Biol.} \textbf{437}(19) (2025), 169342.
+\bibitem{richardson} J.~S. Richardson, Handedness of crossover connections in $\beta$ sheets, \emph{Proc. Natl. Acad. Sci. USA}
+\textbf{73} (1976), 2619--2623. doi:10.1073/pnas.73.8.2619.
+\bibitem{sternberg} M.~J.~E. Sternberg and J.~M. Thornton, On the conformation of proteins: the handedness of the
+$\beta$-strand--$\alpha$-helix--$\beta$-strand unit, \emph{J. Mol. Biol.} \textbf{105} (1976), 367--382. doi:10.1016/0022-2836(76)90099-1.
+\bibitem{szafron} M.~L. Szafron and C.~E. Soteros, Knotting probabilities after a local strand passage in unknotted self-avoiding polygons,
+arXiv:1104.2855 (2011).
+\bibitem{taylor} W.~R. Taylor, A deeply knotted protein structure and how it might fold, \emph{Nature} \textbf{406} (2000), 916--919.
+\bibitem{virnau} P.~Virnau, L.~A. Mirny and M.~Kardar, Intricate knots in proteins: function and evolution, \emph{PLoS Comput. Biol.}
+\textbf{2} (2006), e122.
+\bibitem{lickorish} W.~B.~R. Lickorish, \emph{An Introduction to Knot Theory}, Graduate Texts in Mathematics 175, Springer, 1997.
 \end{thebibliography}
 
 \end{document}
