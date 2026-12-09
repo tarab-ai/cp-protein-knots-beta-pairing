@@ -29,6 +29,17 @@ def crossings_lk(A, B, w):
 th = np.linspace(0, 2 * np.pi, 60, endpoint=False); H1 = np.stack([np.cos(th), np.sin(th), 0 * th], 1); H2 = np.stack([1 + np.cos(th), 0 * th, np.sin(th)], 1)
 SG = 1 if crossings_lk(H1, H2, np.array([.3, .5, .81])) == round(gauss_num(H1, H2)) else -1
 assert SG * crossings_lk(H1, H2, np.array([.3, .5, .81])) == round(gauss_num(H1, H2)) != 0
+def seg_gauss(P1, P2, Q1, Q2):
+    """Exact Gauss linking integral /4pi summed over all segment pairs (P1->P2) x (Q1->Q2), via the spherical-quadrilateral area."""
+    a, b = P1[:, None], P2[:, None]; c, d = Q1[None], Q2[None]
+    r13, r14, r23, r24 = c - a, d - a, c - b, d - b
+    def nrm(x, y):
+        z = np.cross(x, y); return z / np.maximum(np.linalg.norm(z, axis=-1, keepdims=True), 1e-300)
+    n1, n2, n3, n4 = nrm(r13, r14), nrm(r14, r24), nrm(r24, r23), nrm(r23, r13)
+    asn = lambda x, y: np.arcsin(np.clip((x * y).sum(-1), -1, 1))
+    om = asn(n1, n2) + asn(n2, n3) + asn(n3, n4) + asn(n4, n1)
+    sg = np.sign((np.cross(d - c, b - a) * r13).sum(-1))
+    return (om * sg).sum() / (4 * np.pi)
 def closest(p1, a, q1, e, lo=.1, hi=.9):
     S = np.linspace(lo, hi, 81); P = p1 + S[:, None] * a; Q = q1 + S[:, None] * e
     dd = ((P[:, None] - Q[None]) ** 2).sum(-1); k = np.unravel_index(np.argmin(dd), dd.shape); return S[k[0]], S[k[1]]
@@ -52,6 +63,6 @@ for name, arm in keys:
         for dvec in D:
             rest = np.vstack([body, body[-1] + L * dvec, body[0] + L * dvec])
             w = g.normal(size=3); lks.append(SG * crossings_lk(loop, rest, w))
-        lks = np.array(lks); nmode = Counter(lks.tolist()).most_common(1)[0][0]; linked = int((lks != 0).sum() >= 8)
-        for eps, lad, kn, s6 in draws: out.append((0 if arm == 'protein' else 1, eps, lad, kn, c, k, nmode, linked, j - i, s6, zlib.crc32(name.encode())))
+        lks = np.array(lks); s0 = max(0, i + 1 - 8); s1 = min(len(body) - 2, i + 1 + 8); W8 = seg_gauss(loop, np.roll(loop, -1, 0), body[s0:s1 + 1], body[s0 + 1:s1 + 2]); nmode = Counter(lks.tolist()).most_common(1)[0][0]; linked = int((lks != 0).sum() >= 8)
+        for eps, lad, kn, s6 in draws: out.append((0 if arm == 'protein' else 1, eps, lad, kn, c, k, nmode, linked, j - i, s6, zlib.crc32(name.encode()), W8))
 np.save('rc275_%d.npy' % part, np.array(out, float)); print('part', part, 'rows', len(out))

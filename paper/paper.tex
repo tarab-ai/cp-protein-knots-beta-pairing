@@ -43,12 +43,11 @@ Three of four pre-registered predictions held. A post hoc stratification shows t
 not differ when the loop and the tails leave the contact with the same separation. The difference is
 carried by antiparallel contacts whose loop and tails leave in opposite directions, far apart
 (``straight antiparallel exits''), a geometry parallel contacts do not have. We therefore
-attribute the effect to that exit geometry and not to pairing orientation as such. A further exploratory analysis of
-the same passages finds that at parallel contacts a knot can form without anything threading the loop: the two strands
-wind once around each other. Counting only threading, parallel contacts are protected at least as strongly as
-antiparallel ones, at $0.12$ and $0.04$ of the control's rate against $0.25$ and $0.22$. The parallel knot yield is mostly the
-winding kind, and whether a passage winds is set by an odd integer that, in proteins, takes the safe sign at $88\%$ of
-unthreaded parallel-ladder pairs, compared with $75\%$ in the controls. The antiparallel ratio
+attribute the effect to that exit geometry and not to pairing orientation as such. A further exploratory
+analysis of the same passages separates threading of the loop by distant chain from a local route that exists only at
+parallel contacts, where a passage can wind the two strands once around each other. Threading by distant chain is
+suppressed about equally at the two kinds of contact (0.26 and 0.23 of the control's rate). The local route is
+suppressed at antiparallel contacts (0.23) and not at parallel ones (1.05), and this accounts for the pre-registered difference. The antiparallel ratio
 is not constant in loop length: it rises from $0.22$ to $0.42$ between loops of 30 and of more than
 120 residues.
 \end{abstract}
@@ -87,8 +86,8 @@ loops closed between parallel partners about three quarters as often (Section~\r
 (Section~\ref{sec:passage}, pre-registered);
 \item the antiparallel excess sits in contacts with straight antiparallel exits; at equal exit separation the two kinds are
 equal within wide intervals (Section~\ref{sec:posthoc}, post hoc);
-\item at parallel contacts most knots are made by the two strands winding around each other, not by threading; threading
-proper is rarer at parallel than at antiparallel contacts, relative to the control (Section~\ref{sec:twist}, exploratory).
+\item threading by distant chain is suppressed about equally at both kinds of contact; the difference lies in a local route
+that only parallel contacts have, which in proteins is not suppressed (Section~\ref{sec:twist}, exploratory).
 \end{itemize}
 That parallel and antiparallel contacts should behave differently is qualitatively expected from
 Richardson's observation that parallel strand pairs are joined by crossover connections
@@ -240,7 +239,7 @@ parallel ladder & $0.297$ & $0.410$ & $0.725$ [$0.669$, $0.790$] & $0.809$\\
 \bottomrule
 \end{tabular}}
 \end{center}
-The intervals are far apart. Within the 546 proteins that have both kinds of cut, the ratios are
+The intervals are far apart. At parallel contacts, however, ``linked'' is not the same as ``threaded'' (Section~\ref{sec:twist}). Within the 546 proteins that have both kinds of cut, the ratios are
 $0.291$ [$0.245$, $0.351$] and $0.751$ [$0.684$, $0.831$].
 
 \begin{table}[h]
@@ -420,26 +419,60 @@ $|T|\ge3$ (threaded) & $49/50$ & $353/356$\\
 \end{tabular}}
 \end{center}
 
-\paragraph{Threading proper versus winding.} At parallel ladders the threaded share of passages is $0.015$ in proteins against $0.123$ in R4 at
-$\varepsilon=0.05$ (ratio $0.12$), and $0.003$ against $0.075$ at $\varepsilon=0.1$ (ratio $0.04$). At antiparallel ladders, where only threading can link the
-loop, the linked share ratio is $0.25$ and $0.22$. So, counting threading alone, parallel contacts are protected at least as strongly as antiparallel ones.
-The higher knot yield at parallel ladders is the winding route: of the $821$ knotted protein draws at parallel ladders, $73.6\%$ are at pairs with $T=-1$,
-$20.5\%$ at $T=+1$ and $6.0\%$ at $|T|\ge3$. In R4 the shares are $37.7\%$, $29.8\%$ and $32.4\%$.
+\paragraph{The sign of $T$ in proteins.} Among unthreaded ($|T|=1$) parallel-ladder pairs in proteins, $T=+1$ in $89\%$ and the skew is negative in
+$96\%$, which is the safe combination ($88\%$ safe). In R4 both signs are near even ($49\%$ and $50\%$), and $75$--$78\%$ are on the safe side. The pair-level
+shares are the note's; our draw-level recompute gives $88.8\%$, $96.3\%$ and $87.6\%$ for proteins. The note derives, from a saddle model of a twisted
+sheet, that $T=+1$ corresponds to a right-handed crossover connection and that the usual sheet twist gives $k=-1$. We have not checked this geometric
+identification. The $89\%$ majority is consistent with Richardson's right-handed crossover rule~\cite{richardson}, but $T$ is a property of the whole path
+between the two strands. A value $T=-1$ can also arise from a right-handed pair threaded once by distant chain.
 
-\paragraph{The sign of $T$ in proteins.} Among unthreaded parallel-ladder pairs in proteins, $T=+1$ in $89\%$ and the skew is negative in $96\%$, which is the safe
-combination ($88\%$ safe). In R4 both signs are near even ($49\%$ and $50\%$), and $75$--$78\%$ are on the safe side. The pair-level shares are the
-note's; our draw-level recompute gives $88.8\%$, $96.3\%$ and $87.6\%$ for proteins. The note derives, from a saddle model of a twisted sheet, that $T=+1$
-corresponds to a right-handed crossover connection and that the usual sheet twist gives $k=-1$. On that reading, passing two neighbouring parallel strands of a
-protein through each other usually only reverses the handedness of their connection. We have not checked this geometric identification independently. The
-$89\%$ majority is consistent with Richardson's right-handed crossover rule~\cite{richardson}, but $T$ is the handedness of the whole path between the two
-strands, not only of single crossovers. $T=-1$ is $4.5\%$ for loops under 60 residues and $14$--$19\%$ for longer ones. The note also tests whether
-$T=-1$ pairs are wound locally or threaded once by distant chain, and finds $75$--$84\%$ local; we did not recompute that test.
+\paragraph{Threading by distant chain, measured alike for both kinds.} Let $W$ be the Gauss sum of the loop with the part of the rest within eight bonds of
+the contact (both tails and the bridge), and $F=n-W$ what the more distant chain contributes. A draw is \emph{far-threaded} if $|F|>\tfrac12$. Unlike $|T|$,
+this needs no skew and is defined the same way for both directions. For antiparallel protein draws it agrees with ``linked'' in $98.7\%$. Far-threaded share,
+protein over R4, in the stratum $s_6=6$--$12$\,\AA{} that both kinds share:
+\begin{center}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lccc}
+\toprule
+$\varepsilon$ & parallel & antiparallel & anti $-$ par\\
+\midrule
+$0.05$ & $0.31$ [$0.19$, $0.43$] & $0.35$ [$0.22$, $0.51$] & $0.05$ [$-0.13$, $0.24$]\\
+$0.1$ & $0.10$ [$0.05$, $0.18$] & $0.22$ [$0.12$, $0.36$] & $0.11$ [$-0.01$, $0.26$]\\
+\bottomrule
+\end{tabular}}
+\end{center}
+The note's predictions were that parallel ladders would be threaded less than antiparallel ones; both missed. On a like-for-like measure the two kinds are not resolved
+as different. An earlier comparison in the same note, $|T|\ge3$ at parallel ladders against ``linked'' at antiparallel ones, compared unlike quantities, and
+the note has withdrawn it.
 
-\paragraph{Within the shared exit-separation stratum.} At $s_6$ of $6$--$12$\,\AA{} and $\varepsilon=0.05$, the threaded share at parallel ladders, protein over R4, is
-$0.22$ [$0.06$, $0.48$]. Among unthreaded draws the share on the knotting side is $0.64$ [$0.43$, $0.89$] of the control's. These figures reconcile
-Section~\ref{sec:posthoc}: the equal knot yields at matched exit separation ($0.57$ and $0.50$) combine two routes at parallel contacts. Threading is suppressed more strongly there than at antiparallel contacts in the same
-stratum (antiparallel linked-share ratio $0.58$ in our recompute, $0.59$ [$0.39$, $0.84$] in the note; parallel threaded-share ratio $0.22$). The winding route, which only
-parallel contacts have, is suppressed less.
+\paragraph{Two routes to a knot (post hoc).} Every knotted draw is either far-threaded (the \emph{far route}) or not (the \emph{local route}). Knots per draw,
+protein over R4, all exit separations:
+\begin{center}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{llccc}
+\toprule
+$\varepsilon$ & & far route & local route & all knots\\
+\midrule
+$0.05$ & parallel & $0.26$ [$0.17$, $0.36$] & $1.05$ [$0.73$, $1.51$] & $0.52$\\
+       & antiparallel & $0.23$ [$0.16$, $0.31$] & $0.23$ [$0.11$, $0.39$] & $0.23$\\
+$0.1$  & parallel & $0.09$ [$0.05$, $0.14$] & $0.82$ [$0.55$, $1.24$] & $0.36$\\
+       & antiparallel & $0.21$ [$0.14$, $0.31$] & $0.18$ [$0.06$, $0.39$] & $0.20$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+By the far route the two kinds of contact are suppressed alike at $\varepsilon=0.05$, and parallel contacts more strongly at $\varepsilon=0.1$. By the local route the proteins'
+parallel contacts knot as often as the control's, and their antiparallel contacts about a fifth as often. So the pre-registered difference $\Delta$ is a
+difference in the local route. At parallel contacts this route is the two-strand winding counted by $T$. At straight antiparallel exits it hardly occurs in
+proteins: the note gives 14 local-route knots in $2{,}987$ draws at $s_6\ge12$\,\AA, which we did not recompute. This split was made after the data had been seen.
+
+\paragraph{What the native linking statistic measures at parallel contacts.} Of the proteins' linked passages at parallel ladders, only $27\%$ ($216$ of $809$) are
+far-threaded, against $78\%$ ($347$ of $446$) at antiparallel ladders. In R4 the figures are $70\%$ and $76\%$. The parallel ratio of Section~\ref{sec:ladder} ($0.73$) is
+therefore not a threading ratio, so it should not be compared with threading statistics such as those of~\cite{baiesi}. Measured as threading by distant chain,
+the proteins' parallel ladders are threaded $0.24$ [$0.17$, $0.31$] and $0.08$ [$0.05$, $0.11$] times as often as the control's. This holds on passages that happened;
+the native statistic has not been redone with this split.
+
+\paragraph{Bearing on the framing.} The post hoc conclusion of Section~\ref{sec:posthoc} holds under these measures: at matched exit separation the two kinds are not
+resolved as different. The pre-registered difference comes from a local route that straight antiparallel exits almost never offer. Parallel contacts do offer it,
+because a contact between strands running the same way carries a twist count. Pairing orientation therefore enters as the reason the local route exists, while
+the protection specific to proteins is in exit geometry and, at parallel contacts, in the sign of $T$.
 
 \section{Relation to prior work}\label{sec:prior}
 
@@ -474,8 +507,8 @@ methods. It was not exhaustive: the Su\l{}kowska group's work on knot-forming se
 \item \emph{Post hoc mechanism.} The attribution to straight antiparallel exits comes from an analysis made after scoring, with wide
 intervals in the one shared stratum. It has not been tested in a run of its own.
 \item \emph{Twist count.} Section~\ref{sec:twist} is exploratory and was done after scoring. The identification of the sign of $T$ with crossover
-handedness is a derivation in the source notes that we have not verified, and no intervals were computed for the threaded-share ratios, which rest on
-50 protein draws.
+handedness is a derivation in the source notes that we have not verified. The far/local split uses an arbitrary window of eight bonds and was
+made after the data had been seen. Draws of one chain are not independent, and most $T=-1$ pairs sit in a few dozen chains.
 \item \emph{Loop length.} The antiparallel deficit is not flat in loop length ($0.22\to0.42$), and the strand--strand
 ratio is much lower for loops of 12--19 residues ($0.22$) than for longer loops.
 \item \emph{Sample size.} The passage run missed its pre-registered precision target for the parallel ratio.

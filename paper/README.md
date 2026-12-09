@@ -58,13 +58,15 @@ Independent recompute, 2026-12-09, scripts in ../code/ (run with python3 + numpy
 | T = 2n − k definition, safe/knotting rule | 275-…:181–184, 258 | definition; rule tested below |
 | knotted by T class 743/759, 29/5352, 49/50; R4 663/682, 73/2373, 353/356 | 275-…:215; slide7.out | identical |
 | T=+1 .894, skew neg .959, safe .880 (pairs); R4 .490/.502/.749 | 275-…:210–212 | draw level: .888/.963/.876; R4 .486/.504/.777 |
-| threaded share parallel .017 vs .137 (.13), .004 vs .083 (.05); anti .25/.22 | 275-…:155, 160 | draw level .015 vs .123 (.12), .003 vs .075 (.04); anti .247/.217 |
 | knots at parallel ladders by T: 73.6/20.5/6.0%; R4 37.7/29.8/32.4% | 275-…:247 | identical |
 | T=−1 by loop length 4.5% <60, 14–19% above | 275-…:237–243 | not recomputed |
-| B table (s6 strata): threaded .223 [.055,.468], knotting side .638 | 275-…:292–297 | .223 [.062,.48], .638 [.434,.891]; all four rows identical in point estimates |
-| antiparallel linked ratio at 6–12 Å .592 | 275-…:299 | .577 |
 | T_near test (75–84% local) | 275-…:303–317 | not recomputed |
+| far-threaded share F = n − W8, 6–12 Å: par .310 [.19,.45], anti .354 [.23,.51]; 5 Å .103/.216 (D1, D2 missed) | 275 D section; code/prot/slide11.out | .310 [.191,.426] / .355; .103 / .216; Δ CIs [−.13,.24], [−.01,.26] |
+| routes (post hoc): far .256/.230, local 1.05/.231 (2.5 Å); far .090/.210, local .82/.182 (5 Å) | 275 post-hoc section; slide12.out | identical point estimates (d275.py) |
+| linked & far-threaded: par 216/809, anti 347/446; R4 722/1038, 745/977 | monitor-2026-12-09-1805.md; 275 'Bearing on the draft' item 4 | identical (R4 anti 745/977 vs 746/977 in slide11.out) |
+| 14 local-route knots in 2,987 draws at s6 ≥ 12 | 275 post-hoc section | not recomputed |
+| withdrawn: |T|≥3 vs linked comparison (.13/.05 vs .25/.22), B2 | 275 D section (agent's own correction) | not used |
 | sign of T ↔ crossover handedness (saddle model) | 275-…:186 | not verified |
 
 Note 274 is about exponential basis sets (physics), unrelated to this paper.
-Line numbers of 275 are as of 18:10 UTC. Note 275 was still being extended when reviewed (D1–D3 committed, results pending at 18:05 UTC); later sections are not used.
+Line numbers of 275 are as of 18:10 UTC; the D and post-hoc sections were appended after that (cited by section). Note 275 was still being extended when reviewed (D1–D3 and the post-hoc route split appended ~18:10 UTC and used here; anything later is not used).
