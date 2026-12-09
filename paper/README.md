@@ -50,5 +50,21 @@ Independent recompute, 2026-12-09, scripts in ../code/ (run with python3 + numpy
 ## Prior-work search
 2026-12-09, web search plus reading of abstracts/landing pages: Mansfield 1994; Lua & Grosberg 2006 (PMC1463020); Baiesi et al. 2019 Sci Rep 9:8426 (checked: no split by secondary structure of the closing contact); Petucci et al. JMB 437(19):169342 (2025) (PSU landing page: crossing residues enriched in β-strands; no random controls); Richardson PNAS 73:2619 (1976); Sternberg & Thornton JMB 105:367 (1976); Szafron & Soteros arXiv:1104.2855. Earlier search in RB:179–187 (Sułkowska, Virnau, Faísca, Yeates, Jackson, Taylor, O'Brien, lasso/GLN). Not read in full: Sułkowska-group work on knot-forming secondary structure, KnotProt statistics.
 
-## Not used
-- Notes 274–275 (agent, after 17:15 UTC): the claim that nine tenths of knots at parallel ladders arise without threading (275) has not been reviewed and is not in the paper.
+## Note 275 (Section "Two ways to knot at a parallel contact"), reviewed 2026-12-09 ~18:10 UTC
+| paper item | source (file:line) | our recompute (code/rc275.py, an275.py, b275.py) |
+|---|---|---|
+| 96.2% of 3,729 linked → knotted; .77% of 22,093 | 275-…:139, 168; code/prot/slide5.out:1 | identical (own crossing-count linking) |
+| two senses differ by one (97.7% of 10,777) | 275-…:67 (SL7) | not recomputed |
+| T = 2n − k definition, safe/knotting rule | 275-…:181–184, 258 | definition; rule tested below |
+| knotted by T class 743/759, 29/5352, 49/50; R4 663/682, 73/2373, 353/356 | 275-…:215; slide7.out | identical |
+| T=+1 .894, skew neg .959, safe .880 (pairs); R4 .490/.502/.749 | 275-…:210–212 | draw level: .888/.963/.876; R4 .486/.504/.777 |
+| threaded share parallel .017 vs .137 (.13), .004 vs .083 (.05); anti .25/.22 | 275-…:155, 160 | draw level .015 vs .123 (.12), .003 vs .075 (.04); anti .247/.217 |
+| knots at parallel ladders by T: 73.6/20.5/6.0%; R4 37.7/29.8/32.4% | 275-…:247 | identical |
+| T=−1 by loop length 4.5% <60, 14–19% above | 275-…:237–243 | not recomputed |
+| B table (s6 strata): threaded .223 [.055,.468], knotting side .638 | 275-…:292–297 | .223 [.062,.48], .638 [.434,.891]; all four rows identical in point estimates |
+| antiparallel linked ratio at 6–12 Å .592 | 275-…:299 | .577 |
+| T_near test (75–84% local) | 275-…:303–317 | not recomputed |
+| sign of T ↔ crossover handedness (saddle model) | 275-…:186 | not verified |
+
+Note 274 is about exponential basis sets (physics), unrelated to this paper.
+Line numbers of 275 are as of 18:10 UTC. Note 275 was still being extended when reviewed (D1–D3 committed, results pending at 18:05 UTC); later sections are not used.

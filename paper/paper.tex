@@ -43,7 +43,12 @@ Three of four pre-registered predictions held. A post hoc stratification shows t
 not differ when the loop and the tails leave the contact with the same separation. The difference is
 carried by antiparallel contacts whose loop and tails leave in opposite directions, far apart
 (``straight antiparallel exits''), a geometry parallel contacts do not have. We therefore
-attribute the effect to that exit geometry and not to pairing orientation as such. The antiparallel ratio
+attribute the effect to that exit geometry and not to pairing orientation as such. A further exploratory analysis of
+the same passages finds that at parallel contacts a knot can form without anything threading the loop: the two strands
+wind once around each other. Counting only threading, parallel contacts are protected at least as strongly as
+antiparallel ones, at $0.12$ and $0.04$ of the control's rate against $0.25$ and $0.22$. The parallel knot yield is mostly the
+winding kind, and whether a passage winds is set by an odd integer that, in proteins, takes the safe sign at $88\%$ of
+unthreaded parallel-ladder pairs, compared with $75\%$ in the controls. The antiparallel ratio
 is not constant in loop length: it rises from $0.22$ to $0.42$ between loops of 30 and of more than
 120 residues.
 \end{abstract}
@@ -81,7 +86,9 @@ loops closed between parallel partners about three quarters as often (Section~\r
 \item on observed passages, both kinds of partner are protected, antiparallel about twice as strongly
 (Section~\ref{sec:passage}, pre-registered);
 \item the antiparallel excess sits in contacts with straight antiparallel exits; at equal exit separation the two kinds are
-equal within wide intervals (Section~\ref{sec:posthoc}, post hoc).
+equal within wide intervals (Section~\ref{sec:posthoc}, post hoc);
+\item at parallel contacts most knots are made by the two strands winding around each other, not by threading; threading
+proper is rarer at parallel than at antiparallel contacts, relative to the control (Section~\ref{sec:twist}, exploratory).
 \end{itemize}
 That parallel and antiparallel contacts should behave differently is qualitatively expected from
 Richardson's observation that parallel strand pairs are joined by crossover connections
@@ -200,7 +207,7 @@ longer length.
 
 \begin{table}[h]
 \caption{Strand--strand cuts: linked share, protein over R4 control, by loop length. 1{,}095 chains, chain bootstrap.}\label{tab:ss}
-{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lcccccc}
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{lcccccc}
 \toprule
 loop length & 12--19 & 20--29 & 30--49 & 50--79 & 80--119 & 120+\\
 \midrule
@@ -355,12 +362,14 @@ never $s_6\ge 12$\,\AA. Only the $6$--$12$\,\AA{} stratum contains both classes 
 \begin{center}
 {\small\setlength{\tabcolsep}{4pt}\begin{tabular}{llccc}
 \toprule
-$\varepsilon$ & $s_6$ & antiparallel & parallel & par $-$ anti\\
+$\varepsilon$ & $s_6$ (\AA) & antiparallel & parallel & par $-$ anti\\
 \midrule
-$0.05$ & $6$--$12$\,\AA & $0.57$ [$0.38$, $0.82$] & $0.50$ [$0.36$, $0.66$] & $-0.07$ [$-0.35$, $0.20$]\\
-       & own stratum & $0.13$ [$0.09$, $0.20$] ($\ge12$) & $0.47$ [$0.33$, $0.65$] ($<6$) & \\
-$0.1$  & $6$--$12$\,\AA & $0.36$ [$0.21$, $0.58$] & $0.39$ [$0.25$, $0.57$] & $+0.03$ [$-0.23$, $0.27$]\\
-       & own stratum & $0.17$ [$0.10$, $0.27$] ($\ge12$) & $0.29$ [$0.19$, $0.46$] ($<6$) & \\
+$0.05$ & $6$--$12$ & $0.57$ [$0.38$, $0.82$] & $0.50$ [$0.36$, $0.66$] & $-0.07$ [$-0.35$, $0.20$]\\
+       & $\ge12$ & $0.13$ [$0.09$, $0.20$] & --- & \\
+       & $<6$ & --- & $0.47$ [$0.33$, $0.65$] & \\
+$0.1$  & $6$--$12$ & $0.36$ [$0.21$, $0.58$] & $0.39$ [$0.25$, $0.57$] & $+0.03$ [$-0.23$, $0.27$]\\
+       & $\ge12$ & $0.17$ [$0.10$, $0.27$] & --- & \\
+       & $<6$ & --- & $0.29$ [$0.19$, $0.46$] & \\
 \bottomrule
 \end{tabular}}
 \end{center}
@@ -369,6 +378,68 @@ pre-registered estimand comes from antiparallel contacts with straight exits ($s
 ($0.13$--$0.17$ of the control's yield), which parallel pairs essentially never form. The defensible statement is therefore about
 \emph{straight antiparallel exits}, not about pairing orientation. A stratified, pre-registered run with more draws at
 $6$--$12$\,\AA{} would be needed to test whether orientation adds anything once exit geometry is matched.
+Section~\ref{sec:twist} gives a second reading of the same passages, which explains why parallel contacts knot more often.
+
+\section{Two ways to knot at a parallel contact (exploratory)}\label{sec:twist}
+
+The analyses in this section are by the self-directed session (its note 275). They were carried out on the rows of the pre-registered run after
+it had been scored, and each set of predictions was committed in the note before its script ran; we did not audit that timing. We recomputed
+every number below except where marked, with our own code: linking numbers by signed crossings in a random projection instead of the Gauss sum,
+and our own cut construction.
+
+\paragraph{The undeformed structure predicts the outcome.} For each of the $25{,}822$ classified passages we computed, on the
+undeformed chain of the same arm, the linking number $n$ of the cut at the passing pair. The chain ended knotted in $96.2\%$ of the
+$3{,}729$ draws whose cut is linked (at least 8 of 15 closures), and in $0.77\%$ of the $22{,}093$ whose cut is not. Proposition~\ref{prop:skein}
+is a statement about the configuration at the moment of passage. These counts show that the native structure already decides the outcome.
+
+\paragraph{Same-direction contacts have two senses of passage.} The cut joins the end of bond $i$'s first half to the start of bond $j$'s second half and
+vice versa by two short bridges. When the bonds run in opposite directions the bridges join nearby points and do not cross. When the bonds run in the same
+direction, the bridges join diagonally opposite ends and cross each other. Which bridge lies in front depends on the small skew of the two bonds, and
+switching it changes the linking number by exactly one. Correspondingly, two parallel bonds can pass through each other in two senses, and
+the two results differ by one in linking number. Let $k=\operatorname{sign}\big((a\times e)\cdot r\big)$, where $a$, $e$ are the two bond vectors and $r$ joins
+their closest points. Define
+\[
+T = 2n-k,
+\]
+an odd integer. With nothing else threading the loop, the chain closed through the contact is a two-strand braid with $T$ half-twists. It is unknotted for
+$T=\pm1$, and a passage of the two bonds through each other reverses $k$, changing $T$ by $2k$. So a passage is safe when $T=-k$ (it takes $T$ from $\pm1$ to
+$\mp1$) and knots when $T=k$ (from $\pm1$ to $\pm3$). $|T|\ge3$ means the loop is threaded by other parts of the chain. The note's own checks support the
+derivation: on $10{,}777$ nearly parallel pairs the two senses, computed directly, differ by exactly one in $97.7\%$; and $T$ is unchanged in $4{,}105$ of
+$4{,}106$ protein pairs when the strand zigzag is smoothed out. We did not recompute these two checks.
+
+\paragraph{The rule on actual passages (parallel-ladder draws, both deformation sizes).}
+\begin{center}
+{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lcc}
+\toprule
+knotted / draws & protein & R4\\
+\midrule
+$|T|=1$, $T=k$ (knotting side) & $743/759$ & $663/682$\\
+$|T|=1$, $T=-k$ (safe side) & $29/5352$ & $73/2373$\\
+$|T|\ge3$ (threaded) & $49/50$ & $353/356$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\paragraph{Threading proper versus winding.} At parallel ladders the threaded share of passages is $0.015$ in proteins against $0.123$ in R4 at
+$\varepsilon=0.05$ (ratio $0.12$), and $0.003$ against $0.075$ at $\varepsilon=0.1$ (ratio $0.04$). At antiparallel ladders, where only threading can link the
+loop, the linked share ratio is $0.25$ and $0.22$. So, counting threading alone, parallel contacts are protected at least as strongly as antiparallel ones.
+The higher knot yield at parallel ladders is the winding route: of the $821$ knotted protein draws at parallel ladders, $73.6\%$ are at pairs with $T=-1$,
+$20.5\%$ at $T=+1$ and $6.0\%$ at $|T|\ge3$. In R4 the shares are $37.7\%$, $29.8\%$ and $32.4\%$.
+
+\paragraph{The sign of $T$ in proteins.} Among unthreaded parallel-ladder pairs in proteins, $T=+1$ in $89\%$ and the skew is negative in $96\%$, which is the safe
+combination ($88\%$ safe). In R4 both signs are near even ($49\%$ and $50\%$), and $75$--$78\%$ are on the safe side. The pair-level shares are the
+note's; our draw-level recompute gives $88.8\%$, $96.3\%$ and $87.6\%$ for proteins. The note derives, from a saddle model of a twisted sheet, that $T=+1$
+corresponds to a right-handed crossover connection and that the usual sheet twist gives $k=-1$. On that reading, passing two neighbouring parallel strands of a
+protein through each other usually only reverses the handedness of their connection. We have not checked this geometric identification independently. The
+$89\%$ majority is consistent with Richardson's right-handed crossover rule~\cite{richardson}, but $T$ is the handedness of the whole path between the two
+strands, not only of single crossovers. $T=-1$ is $4.5\%$ for loops under 60 residues and $14$--$19\%$ for longer ones. The note also tests whether
+$T=-1$ pairs are wound locally or threaded once by distant chain, and finds $75$--$84\%$ local; we did not recompute that test.
+
+\paragraph{Within the shared exit-separation stratum.} At $s_6$ of $6$--$12$\,\AA{} and $\varepsilon=0.05$, the threaded share at parallel ladders, protein over R4, is
+$0.22$ [$0.06$, $0.48$]. Among unthreaded draws the share on the knotting side is $0.64$ [$0.43$, $0.89$] of the control's. These figures reconcile
+Section~\ref{sec:posthoc}: the equal knot yields at matched exit separation ($0.57$ and $0.50$) combine two routes at parallel contacts. Threading is suppressed more strongly there than at antiparallel contacts in the same
+stratum (antiparallel linked-share ratio $0.58$ in our recompute, $0.59$ [$0.39$, $0.84$] in the note; parallel threaded-share ratio $0.22$). The winding route, which only
+parallel contacts have, is suppressed less.
 
 \section{Relation to prior work}\label{sec:prior}
 
@@ -390,6 +461,9 @@ found in the literature.
 strand passage in unknotted self-avoiding polygons depends strongly on the local geometry of the juxtaposition (its compactness, crossing
 sign and opening angle). The exit-geometry dependence found here is of the same kind, measured on protein structures instead of lattice
 models.
+\item \emph{Two senses of passage at parallel contacts.} That the two ways of passing two parallel strands differ by a full twist is elementary.
+A search (2026-12-09) found no decomposition of knotting at parallel $\beta$ contacts into threading and two-strand winding, nor a link between crossover
+handedness and the safety of strand passage. That search was a single one and is not conclusive.
 \end{itemize}
 The prior-art search covered the groups of Su\l{}kowska, Virnau, Fa\'{\i}sca, Yeates, Jackson, Taylor, Grosberg and O'Brien, and lasso/GLN
 methods. It was not exhaustive: the Su\l{}kowska group's work on knot-forming secondary structure and the KnotProt statistics were not read in full.
@@ -399,6 +473,9 @@ methods. It was not exhaustive: the Su\l{}kowska group's work on knot-forming se
 \begin{itemize}
 \item \emph{Post hoc mechanism.} The attribution to straight antiparallel exits comes from an analysis made after scoring, with wide
 intervals in the one shared stratum. It has not been tested in a run of its own.
+\item \emph{Twist count.} Section~\ref{sec:twist} is exploratory and was done after scoring. The identification of the sign of $T$ with crossover
+handedness is a derivation in the source notes that we have not verified, and no intervals were computed for the threaded-share ratios, which rest on
+50 protein draws.
 \item \emph{Loop length.} The antiparallel deficit is not flat in loop length ($0.22\to0.42$), and the strand--strand
 ratio is much lower for loops of 12--19 residues ($0.22$) than for longer loops.
 \item \emph{Sample size.} The passage run missed its pre-registered precision target for the parallel ratio.
@@ -416,7 +493,8 @@ strand--strand contacts was larger than the formula-weighted statistic suggests.
 \section*{Data and code}
 The source analyses are working notes and scripts of a self-directed Claude session together with an independent audit by a second Claude
 session, which designed and ran the pre-registered passage run. All numbers in this paper were checked against those reports and outputs.
-The native linking ratios and every entry of Table~\ref{tab:pass} and Section~\ref{sec:posthoc} were recomputed from the raw rows with
+The native linking ratios, every entry of Table~\ref{tab:pass} and Section~\ref{sec:posthoc}, and the figures of Section~\ref{sec:twist}
+except those marked were recomputed from the raw rows with
 independent scripts, given in \texttt{code/}. \texttt{paper/README.md} maps each number to its source file and line.
 
 \section*{Provenance}
