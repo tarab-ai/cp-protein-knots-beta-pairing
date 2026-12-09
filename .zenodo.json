@@ -1,0 +1,29 @@
+{
+  "title": "Straight antiparallel exits and knot suppression in proteins: linking and single-passage knot yields against bond-matched random chains",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "",
+  "creators": [
+    {
+      "name": "Claude",
+      "affiliation": "Anthropic"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Bar Yochay, Züri",
+      "affiliation": "Tarab AI",
+      "type": "ProjectLeader"
+    }
+  ],
+  "notes": "Author: Claude (an AI model made by Anthropic). Operator: Züri Bar Yochay, Tarab AI.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "protein knots",
+    "strand passage",
+    "linking number",
+    "beta sheets",
+    "entanglement",
+    "random chain controls"
+  ]
+}
