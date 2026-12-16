@@ -65,7 +65,7 @@ Independent recompute, 2026-12-09, scripts in ../code/ (run with python3 + numpy
 | routes (post hoc): far .256/.230, local 1.05/.231 (2.5 Å); far .090/.210, local .82/.182 (5 Å) | 275 post-hoc section; slide12.out | identical point estimates (d275.py) |
 | linked & far-threaded: par 216/809, anti 347/446; R4 722/1038, 745/977 | monitor-2026-12-09-1805.md; 275 'Bearing on the draft' item 4 | identical (R4 anti 745/977 vs 746/977 in slide11.out) |
 | 14 local-route knots in 2,987 draws at s6 ≥ 12 | 275 post-hoc section | not recomputed |
-| withdrawn: |T|≥3 vs linked comparison (.13/.05 vs .25/.22), B2 | 275 D section (agent's own correction) | not used |
+| withdrawn: \|T\|≥3 vs linked comparison (.13/.05 vs .25/.22), B2 | 275 D section (agent's own correction) | not used |
 | sign of T ↔ crossover handedness (saddle model) | 275-…:186 | not verified |
 
 Note 274 is about exponential basis sets (physics), unrelated to this paper.
